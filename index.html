@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Day for Srishti 🍫</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;width:100%;overflow:hidden;font-family:'Poppins',sans-serif}
+
+.page{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    background:linear-gradient(135deg,#4b220c,#8b4513);
+    color:#fff;
+}
+
+.page.active{display:flex}
+
+h1{
+    font-size:clamp(2rem,5vw,3rem);
+    margin-bottom:18px;
+}
+
+p{
+    font-size:1.1rem;
+    opacity:0.95;
+    margin-bottom:15px;
+}
+
+.name{
+    font-family:'Pacifico',cursive;
+    font-size:2.3rem;
+    color:#ffd6b0;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 45px;
+    border-radius:40px;
+    border:none;
+    background:#fff;
+    color:#4b220c;
+    font-size:1.05rem;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{transform:scale(1.06)}
+
+.fade{
+    animation:fadeIn 1.2s ease forwards;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* CHOCOLATE BOX */
+.box{
+    display:grid;
+    grid-template-columns:repeat(2,130px);
+    gap:25px;
+    margin-top:20px;
+}
+
+.choco{
+    position:relative;
+    width:130px;
+    height:130px;
+    background:#3b1f0f;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:2.4rem;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.wrapper{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,#e6a15a,#b5651d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1.8rem;
+    transition:transform 0.7s ease, opacity 0.7s ease;
+}
+
+.unwrap .wrapper{
+    transform:translateY(-140%);
+    opacity:0;
+}
+
+.message{
+    margin-top:30px;
+    font-size:1.25rem;
+    min-height:80px;
+    opacity:0;
+    transition:opacity 0.6s ease;
+}
+.message.show{opacity:1}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:18px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 : BUILD UP -->
+<div class="page active">
+    <h1 class="fade">Hey <span class="name">Srishti</span> 🍫</h1>
+    <p class="fade">Aaj Chocolate Day hai…</p>
+    <p class="fade">Aur honestly?</p>
+    <p class="fade">Mujhe chocolates se zyada ek cheez pasand hai 💭</p>
+    <p class="fade"><strong>Tum.</strong></p>
+    <button onclick="nextPage()">Aage chalo 😌</button>
+</div>
+
+<!-- PAGE 2 : CHOCOLATE UNWRAP -->
+<div class="page">
+    <h1>Toh socha…</h1>
+    <p>Thoda sa sweetness tumhare liye 🍫</p>
+    <p><em>Pick any chocolate</em></p>
+
+    <div class="box">
+        <div class="choco" onclick="unwrap(this,0)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+        <div class="choco" onclick="unwrap(this,1)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+        <div class="choco" onclick="unwrap(this,2)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+        <div class="choco" onclick="unwrap(this,3)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+    </div>
+
+    <div class="message" id="msg"></div>
+    <button onclick="nextPage()" style="display:none" id="nextBtn">Ek last baat… ❤️</button>
+</div>
+
+<!-- PAGE 3 : PAYOFF -->
+<div class="page">
+    <h1>Chocolate Day ka matlab sirf chocolates nahi hota 🍫</h1>
+    <p>Iska matlab hota hai sweetness… warmth… comfort.</p>
+    <p>Aur ye sab mujhe tum yaad dilaate ho 🫂</p>
+    <p><strong>Srishti,</strong></p>
+    <p>Tum meri favourite chocolate ho…</p>
+    <p><em>jiski aadat lag chuki hai</em> 😌❤️</p>
+    <h1 class="name" style="margin-top:20px">Happy Chocolate Day 🍫</h1>
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+let current=0;
+let opened=0;
+
+const messages=[
+    "Kyuki tum chocolate se bhi zyada sweet ho ❤️",
+    "Kyuki tum har din mera mood better kar dete ho 🫠",
+    "Kyuki tumhare saath life aur bhi tasty lagti hai 😋",
+    "Aur kyuki… Srishti, tum meri favourite ho 💖"
+];
+
+function nextPage(){
+    pages[current].classList.remove('active');
+    current++;
+    pages[current].classList.add('active');
+}
+
+function unwrap(el,i){
+    if(el.classList.contains("unwrap")) return;
+    el.classList.add("unwrap");
+    const msg=document.getElementById("msg");
+    msg.innerText=messages[i];
+    msg.classList.add("show");
+    opened++;
+    if(opened>=2){
+        document.getElementById("nextBtn").style.display="inline-block";
+    }
+}
+
+/* floating hearts */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
